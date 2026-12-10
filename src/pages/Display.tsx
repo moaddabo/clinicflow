@@ -38,7 +38,7 @@ export default function Display() {
           </div>
           <div className="rounded-2xl p-3 ring-1 ring-navy-100"><QRCodeSVG value={checkInUrl()} size={220} fgColor="#10264a" /></div>
           <p className="text-xl font-bold">Scan to check in</p>
-          <p className="text-sm text-navy-500">Less waiting. More caring.</p>
+          <p className="text-sm text-navy-500">Make Waiting Worthwhile.</p>
         </aside>
       </div>
     </div>

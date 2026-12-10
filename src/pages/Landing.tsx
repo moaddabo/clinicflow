@@ -2,6 +2,30 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, BellRing, ChartNoAxesCombined, Menu, Smartphone, X, Zap } from 'lucide-react'
 import { Logo } from '../components/ui'
+import { Confetti, Plant } from '../components/Plant'
+import { FloSays } from '../components/Flo'
+
+const START = 5
+
+function Preview() {
+  const [ahead, setAhead] = useState(START)
+  const [called, setCalled] = useState(false)
+  const growth = (START - ahead) / START
+  const say = called ? "It's your turn! Look, it bloomed! 🌸" : ahead === 0 ? "You're next! Almost there…" : `${ahead} ahead of you. Watch me grow while you wait!`
+  return (
+    <div className="card mx-auto mt-12 max-w-md animate-rise p-6 text-center">
+      {called && <Confetti />}
+      <p className="text-xs font-semibold uppercase tracking-widest text-navy-500">Interactive preview · simulated queue</p>
+      <div className="mt-2 flex justify-center"><Plant growth={growth} bloom={called} size={190} /></div>
+      <div className="mt-1 flex justify-center"><FloSays mood={called ? 'cheer' : 'wave'}>{say}</FloSays></div>
+      <div className="mt-4 flex items-center justify-center gap-3">
+        <button className="btn-secondary !py-2" disabled={called || ahead === 0} onClick={() => setAhead(ahead - 1)}>Move up the queue</button>
+        {ahead === 0 && !called && <button className="btn-primary !py-2" onClick={() => setCalled(true)}>Call patient</button>}
+        {called && <button className="btn-secondary !py-2" onClick={() => { setCalled(false); setAhead(START) }}>Replay</button>}
+      </div>
+    </div>
+  )
+}
 
 const benefits = [
   { icon: Smartphone, title: 'Check in with one tap', text: 'Patients scan a QR code and get an anonymous ticket. No forms, no app, no personal data.' },
@@ -35,18 +59,19 @@ export default function Landing() {
       <header className="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
         <div className="mx-auto max-w-4xl px-5 pb-20 pt-16 text-center sm:pt-24">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-700 shadow-sm ring-1 ring-brand-100">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" /> Real-time waiting-room management
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-500" /> Real-time check-in · grow a plant while you wait
           </span>
           <h1 className="mt-6 text-5xl font-extrabold tracking-tight text-navy-950 sm:text-7xl">
-            Less waiting.<br /><span className="bg-gradient-to-r from-brand-600 to-emerald-500 bg-clip-text text-transparent">More caring.</span>
+            Make waiting<br /><span className="bg-gradient-to-r from-brand-600 to-emerald-500 bg-clip-text text-transparent">worthwhile.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-navy-700">
-            Patients never know how long they'll wait, so they keep asking reception. ClinicFlow gives every patient a live view of their place in line and gives your team a real-time dashboard, so everyone can focus on care.
+            Patients never know how long they'll wait, so they keep asking reception. ClinicFlow gives every patient a live view of their place in line and gives your team a real-time dashboard, so everyone can focus on care. And while patients wait, a little plant grows with every step forward.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Link to="/check-in" className="btn-primary px-7 py-4 text-base">Patient check-in <ArrowRight size={18} /></Link>
             <Link to="/dashboard" className="btn-secondary px-7 py-4 text-base">Staff dashboard</Link>
           </div>
+          <Preview />
         </div>
       </header>
 

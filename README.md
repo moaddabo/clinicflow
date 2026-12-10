@@ -1,6 +1,6 @@
 # ClinicFlow
 
-**Less waiting. More caring.**
+**Make Waiting Worthwhile.**
 
 Real-time patient check-in and waiting-room management for outpatient clinics, including diagnostic imaging and ultrasound clinics. Built for the **Supabase × Codex Builder Day** hackathon (Toronto).
 
