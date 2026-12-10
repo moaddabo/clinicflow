@@ -21,9 +21,9 @@ A one-tap digital check-in that issues an anonymous ticket, a live tracker for t
 
 | Route | Purpose |
 |-------|---------|
-| `/` | Landing page |
+| `/` | Landing page with an interactive growing-plant preview and the Flo mascot |
 | `/check-in` | Mobile-first one-tap check-in. Anonymous ticket (A001, A002, …), saved in `localStorage`, with duplicate check-in protection. No names, DOB, health card numbers or medical data are collected |
-| `/track/:id` | Live ticket tracker: status, people ahead, illustrative wait estimate (~5 min per person ahead), progress bar, live-connection indicator, "It's your turn" alert and completion message |
+| `/track/:id` | Live ticket tracker: status, people ahead, illustrative wait estimate (~5 min per person ahead), progress bar, live-connection indicator, "It's your turn" alert and completion message. A plant grows with real queue progress and blooms when called; while waiting, patients can try Zen Zone (breathing) or Brain Break (memory game) |
 | `/dashboard` | Staff-only console (Supabase Auth + `clinic_staff` role): live stats, queue table, **Call next** (`call_next` RPC), **Complete**, **Cancel**, check-in QR, rule-based operations insights |
 | `/display` | Fullscreen waiting-room TV: now serving, up next, queue length, check-in QR |
 
