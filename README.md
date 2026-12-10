@@ -6,7 +6,7 @@ Real-time patient check-in and waiting-room management for outpatient clinics, i
 
 > **Disclaimer:** ClinicFlow is a demonstration prototype using synthetic data only. It is **not** a production healthcare system and must not be used with real patient information. It provides no medical diagnosis, triage or treatment guidance.
 
-- **Live app:** _see deployment URL in the submission_ (`DEPLOYMENT_URL`)
+- **Live app:** https://clinicflow-gamma-nine.vercel.app
 - **Repository:** https://github.com/moaddabo/clinicflow
 
 ## Problem
