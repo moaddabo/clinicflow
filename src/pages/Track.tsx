@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { BellRing, CheckCircle2, Clock, Hourglass, Users, XCircle } from 'lucide-react'
+import { Confetti, Plant } from '../components/Plant'
+import { FloSays } from '../components/Flo'
+import { Play } from '../components/Play'
 import { ConnectionPill, ErrorBox, Logo, Spinner, StatusBadge } from '../components/ui'
 import { clearSavedTicket, estimateWait, getSavedTicket, ticketLabel, useQueue } from '../lib/queue'
 
@@ -49,6 +52,7 @@ export default function Track() {
               </div>
             )}
 
+            {ticket.status === 'in_service' && !dismissed && <Confetti />}
             {ticket.status === 'in_service' && !dismissed && (
               <div role="alert" className="animate-ring rounded-2xl bg-brand-600 p-6 text-center text-white shadow-card">
                 <BellRing className="mx-auto" size={36} />
@@ -103,6 +107,25 @@ export default function Track() {
                 <p className="mt-5 text-navy-700">This ticket was cancelled. Please see the front desk if this is a mistake.</p>
               )}
             </div>
+
+            {(ticket.status === 'waiting' || ticket.status === 'in_service') && (
+              <div className="card animate-rise p-5 text-center">
+                <div className="flex justify-center">
+                  <Plant growth={Math.min(progress / 100, 0.95)} bloom={ticket.status === 'in_service'} size={170} />
+                </div>
+                <div className="flex justify-center">
+                  <FloSays mood={ticket.status === 'in_service' ? 'cheer' : 'wave'}>
+                    {ticket.status === 'in_service' ? "It's your turn! Your plant bloomed! 🌸"
+                      : ahead === 0 ? "You're next! Almost there…"
+                      : params.get('new') && progress <= 34 ? "Welcome! I'm Flo. Let's grow your plant together."
+                      : `${ahead} to go. Your plant grows as the queue moves.`}
+                  </FloSays>
+                </div>
+                <p className="mt-2 text-xs text-navy-500">Growth reflects your real place in the queue.</p>
+              </div>
+            )}
+
+            {ticket.status === 'waiting' && <Play />}
 
             {(ticket.status === 'completed' || ticket.status === 'cancelled') && getSavedTicket() === id && (
               <Link to="/check-in" onClick={clearSavedTicket} className="btn-secondary w-full">Done</Link>
